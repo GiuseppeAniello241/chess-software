@@ -32,6 +32,14 @@ public class Position {
         return Optional.ofNullable(pieces.get(square));
     }
 
+    boolean isEmpty(Square square) {
+        return !pieces.containsKey(square);
+    }
+
+    boolean areRivals(Square one, Square other) {
+        return !isEmpty(one) && !isEmpty(other) && pieces.get(one).color() != pieces.get(other).color();
+    }
+
     public Color turn() {
         return turn;
     }
