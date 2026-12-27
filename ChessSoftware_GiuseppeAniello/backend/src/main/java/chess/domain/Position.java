@@ -51,8 +51,25 @@ public class Position {
         return isInCheck(turn);
     }
 
+    public List<Move> legalMoves() {
+        return squaresOf(turn)
+                .flatMap(from -> targetsFrom(from).stream().map(to -> new Move(from, to)))
+                .filter(this::keepsKingSafe)
+                .toList();
+    }
+
+    public Position play(Move move) {
+        if (!legalMoves().contains(move)) throw new IllegalMoveException(move);
+        return after(move);
+    }
+
+    // no se puede dejar al propio rey en jaque
+    private boolean keepsKingSafe(Move move) {
+        return !after(move).isInCheck(turn);
+    }
+
     // devuelve la posición que queda tras la jugada, esta no cambia
-    Position after(Move move) {
+    private Position after(Move move) {
         Map<Square, Piece> next = new HashMap<>(pieces);
         next.put(move.to(), next.remove(move.from()));
         return new Position(next, turn.opposite());
