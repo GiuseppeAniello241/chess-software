@@ -46,4 +46,22 @@ class RulesTest {
         assertTrue(position.isStalemate());
         assertFalse(position.isCheckmate());
     }
+
+    @Test
+    void pawnBecomesQueen() {
+        Position position = Position.fromFen("8/P3k3/8/8/8/8/8/4K3 w - - 0 1").play(Move.of("a7", "a8"));
+
+        assertEquals("Q7/4k3/8/8/8/8/8/4K3 b - - 0 1", position.toFen());
+    }
+
+    @Test
+    void playsAShortGameUntilCheckmate() {
+        Position position = Position.initial()
+                .play(Move.of("f2", "f3"))
+                .play(Move.of("e7", "e5"))
+                .play(Move.of("g2", "g4"))
+                .play(Move.of("d8", "h4"));
+
+        assertTrue(position.isCheckmate());
+    }
 }

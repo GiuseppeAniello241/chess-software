@@ -80,8 +80,14 @@ public class Position {
     // devuelve la posición que queda tras la jugada, esta no cambia
     private Position after(Move move) {
         Map<Square, Piece> next = new HashMap<>(pieces);
-        next.put(move.to(), next.remove(move.from()));
+        Piece piece = next.remove(move.from());
+        next.put(move.to(), isPromotion(piece, move.to()) ? new Piece(PieceType.QUEEN, turn) : piece);
         return new Position(next, turn.opposite());
+    }
+
+    // el peón que llega a la última fila se convierte siempre en dama
+    private boolean isPromotion(Piece piece, Square to) {
+        return piece.type() == PieceType.PAWN && (to.rank() == 0 || to.rank() == 7);
     }
 
     private boolean isInCheck(Color color) {
