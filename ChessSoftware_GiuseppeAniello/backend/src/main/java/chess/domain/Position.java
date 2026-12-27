@@ -1,7 +1,10 @@
 package chess.domain;
 
+import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Stream;
 
 public class Position {
 
@@ -42,5 +45,32 @@ public class Position {
 
     public Color turn() {
         return turn;
+    }
+
+    public boolean isCheck() {
+        return isInCheck(turn);
+    }
+
+    // devuelve la posición que queda tras la jugada, esta no cambia
+    Position after(Move move) {
+        Map<Square, Piece> next = new HashMap<>(pieces);
+        next.put(move.to(), next.remove(move.from()));
+        return new Position(next, turn.opposite());
+    }
+
+    private boolean isInCheck(Color color) {
+        Square king = squaresOf(color)
+                .filter(square -> pieces.get(square).type() == PieceType.KING)
+                .findFirst()
+                .orElseThrow();
+        return squaresOf(color.opposite()).anyMatch(square -> targetsFrom(square).contains(king));
+    }
+
+    private Stream<Square> squaresOf(Color color) {
+        return pieces.keySet().stream().filter(square -> pieces.get(square).color() == color);
+    }
+
+    private List<Square> targetsFrom(Square square) {
+        return Movements.of(pieces.get(square).type()).targets(this, square);
     }
 }
