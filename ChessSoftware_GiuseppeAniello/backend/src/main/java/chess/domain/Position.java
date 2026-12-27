@@ -51,6 +51,15 @@ public class Position {
         return isInCheck(turn);
     }
 
+    public boolean isCheckmate() {
+        return isCheck() && legalMoves().isEmpty();
+    }
+
+    // rey ahogado: no hay jaque pero tampoco jugadas posibles
+    public boolean isStalemate() {
+        return !isCheck() && legalMoves().isEmpty();
+    }
+
     public List<Move> legalMoves() {
         return squaresOf(turn)
                 .flatMap(from -> targetsFrom(from).stream().map(to -> new Move(from, to)))

@@ -30,4 +30,20 @@ class RulesTest {
         assertFalse(position.isCheck());
         assertThrows(IllegalMoveException.class, () -> position.play(Move.of("e2", "d3")));
     }
+
+    @Test
+    void detectsCheckmate() {
+        Position position = Position.fromFen("4R1k1/5ppp/8/8/8/8/8/6K1 b - - 0 1");
+
+        assertTrue(position.isCheckmate());
+        assertFalse(position.isStalemate());
+    }
+
+    @Test
+    void detectsStalemate() {
+        Position position = Position.fromFen("7k/5Q2/6K1/8/8/8/8/8 b - - 0 1");
+
+        assertTrue(position.isStalemate());
+        assertFalse(position.isCheckmate());
+    }
 }
