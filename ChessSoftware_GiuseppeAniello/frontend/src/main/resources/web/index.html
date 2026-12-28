@@ -4,8 +4,60 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Salas de ajedrez</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="main.js"></script>
 </head>
 <body>
+<header>
     <h1>Salas de ajedrez</h1>
+    <span id="user-name"></span>
+</header>
+
+<main>
+    <p id="message" role="alert" hidden></p>
+
+    <section id="sign-in" hidden>
+        <h2>¿Cómo te llamas?</h2>
+        <form>
+            <input name="name" maxlength="20" required autocomplete="off" aria-label="Nombre">
+            <button>Entrar</button>
+        </form>
+    </section>
+
+    <section id="lobby" hidden>
+        <div class="columns">
+            <div>
+                <h2>Crear una sala</h2>
+                <p>Juegas con blancas. Recibirás un código para pasárselo a tu rival.</p>
+                <button id="create-room">Crear sala</button>
+            </div>
+            <div>
+                <h2>Unirse con un código</h2>
+                <p>Juegas con negras. La partida empieza al entrar.</p>
+                <form id="join-form">
+                    <input name="code" maxlength="5" required autocomplete="off" aria-label="Código de la sala">
+                    <button>Unirse</button>
+                </form>
+            </div>
+        </div>
+        <h2>Salas esperando rival</h2>
+        <table>
+            <thead>
+            <tr><th>Código</th><th>Creada por</th><th></th></tr>
+            </thead>
+            <tbody id="waiting-rooms"></tbody>
+        </table>
+        <p id="no-rooms">Ahora mismo no hay ninguna.</p>
+    </section>
+
+    <section id="waiting" hidden>
+        <h2>Esperando a tu rival</h2>
+        <p>Pásale este código para que entre en la sala:</p>
+        <p id="room-code"></p>
+        <button id="copy-code">Copiar código</button>
+        <button id="leave-waiting" class="secondary">Salir</button>
+    </section>
+</main>
 </body>
 </html>
