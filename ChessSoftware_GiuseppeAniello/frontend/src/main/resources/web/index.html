@@ -51,6 +51,17 @@
         <p id="no-rooms">Ahora mismo no hay ninguna.</p>
     </section>
 
+    <section id="history" hidden>
+        <h2>Partidas guardadas</h2>
+        <table>
+            <thead>
+            <tr><th>Fecha</th><th>Blancas</th><th>Negras</th><th>Jugadas</th><th>Resultado</th><th></th></tr>
+            </thead>
+            <tbody id="saved-games"></tbody>
+        </table>
+        <p id="no-games">Todavía no hay partidas.</p>
+    </section>
+
     <section id="waiting" hidden>
         <h2>Esperando a tu rival</h2>
         <p>Pásale este código para que entre en la sala:</p>
@@ -68,6 +79,25 @@
                 <p id="connection" role="status"></p>
                 <button id="resign" class="secondary">Abandonar</button>
                 <button id="leave-game">Volver a las salas</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="replay" hidden>
+        <div class="game-layout">
+            <div id="replay-board" class="board"></div>
+            <div>
+                <h2 id="replay-players"></h2>
+                <p id="replay-result"></p>
+                <p id="replay-counter" role="status"></p>
+                <div class="replay-controls">
+                    <button id="replay-first" class="secondary">Inicio</button>
+                    <button id="replay-previous" class="secondary">Anterior</button>
+                    <button id="replay-next" class="secondary">Siguiente</button>
+                    <button id="replay-last" class="secondary">Final</button>
+                </div>
+                <ol id="replay-moves"></ol>
+                <button id="replay-close">Volver a las salas</button>
             </div>
         </div>
     </section>

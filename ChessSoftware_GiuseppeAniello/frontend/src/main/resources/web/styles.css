@@ -214,6 +214,42 @@ th {
     color: #14191d;
 }
 
+#lobby {
+    margin-bottom: 32px;
+}
+
+/* en pantallas estrechas se desplaza la tabla y no la página */
+#history {
+    overflow-x: auto;
+}
+
+.replay-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+#replay-moves {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 32px;
+    max-height: 300px;
+    margin: 16px 0;
+    padding-left: 32px;
+    overflow-y: auto;
+}
+
+#replay-moves button {
+    width: 100%;
+    padding: 2px 8px;
+}
+
+#replay-moves [aria-current] {
+    background: var(--accent);
+    color: white;
+}
+
 @media (max-width: 760px) {
     .game-layout {
         grid-template-columns: 1fr;

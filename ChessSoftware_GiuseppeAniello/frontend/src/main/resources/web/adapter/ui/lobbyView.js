@@ -2,10 +2,12 @@ const REFRESH_MS = 3000;
 
 export class LobbyView {
 
-    constructor(session, actions, loadRooms) {
+    constructor(session, replay, actions, loadRooms) {
         this.section = document.querySelector("#lobby");
         this.rows = document.querySelector("#waiting-rooms");
         this.empty = document.querySelector("#no-rooms");
+        this.session = session;
+        this.replay = replay;
         this.actions = actions;
         this.loadRooms = loadRooms;
 
@@ -16,15 +18,17 @@ export class LobbyView {
             event.target.reset();
         });
 
-        session.subscribe(() => this.show(session));
-        this.show(session);
+        session.subscribe(() => this.show());
+        replay.subscribe(() => this.show());
+        this.show();
         // la lista se vuelve a pedir cada poco mientras se ve esta pantalla
         setInterval(() => this.refresh(), REFRESH_MS);
     }
 
-    show({user, room}) {
+    show() {
+        const {user, room} = this.session;
         const wasHidden = this.section.hidden;
-        this.section.hidden = user === null || room !== null;
+        this.section.hidden = user === null || room !== null || this.replay.game !== null;
         if (wasHidden) this.refresh();
     }
 

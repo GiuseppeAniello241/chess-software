@@ -1,23 +1,28 @@
 import {HttpChessService} from "./adapter/http/httpChessService.js";
 import {TabStore} from "./adapter/storage/tabStore.js";
 import {GameView} from "./adapter/ui/gameView.js";
+import {HistoryView} from "./adapter/ui/historyView.js";
 import {LobbyView} from "./adapter/ui/lobbyView.js";
 import {MessageView} from "./adapter/ui/messageView.js";
+import {ReplayView} from "./adapter/ui/replayView.js";
 import {SignInView} from "./adapter/ui/signInView.js";
 import {WaitingView} from "./adapter/ui/waitingView.js";
 import {WebSocketRoomEvents} from "./adapter/websocket/webSocketRoomEvents.js";
 import {CreateRoom} from "./application/command/createRoom.js";
 import {JoinRoom} from "./application/command/joinRoom.js";
+import {OpenReplay} from "./application/command/openReplay.js";
 import {PlayMove} from "./application/command/playMove.js";
 import {ResignGame} from "./application/command/resignGame.js";
 import {ReturnToRoom} from "./application/command/returnToRoom.js";
 import {SignIn} from "./application/command/signIn.js";
 import {GameSession} from "./model/gameSession.js";
+import {Replay} from "./model/replay.js";
 
 const {server} = await (await fetch("config.json")).json();
 const service = new HttpChessService(server);
 const events = new WebSocketRoomEvents(server);
 const session = new GameSession();
+const replay = new Replay();
 const store = new TabStore();
 const message = new MessageView();
 
@@ -43,6 +48,7 @@ const actions = {
     joinRoom: code => run(new JoinRoom(service, events, session, code)),
     play: move => run(new PlayMove(service, session, move)),
     resign: () => run(new ResignGame(service, session)),
+    openReplay: game => run(new OpenReplay(service, replay, game)),
     leave: () => session.leave()
 };
 
@@ -52,6 +58,8 @@ if (user && code) await run(new ReturnToRoom(service, events, session, code, col
 session.subscribe(() => store.save(session));
 
 new SignInView(session, actions);
-new LobbyView(session, actions, () => service.waitingRooms());
+new LobbyView(session, replay, actions, () => service.waitingRooms());
+new HistoryView(session, replay, actions, () => service.games());
 new WaitingView(session, actions);
 new GameView(session, actions);
+new ReplayView(replay);
