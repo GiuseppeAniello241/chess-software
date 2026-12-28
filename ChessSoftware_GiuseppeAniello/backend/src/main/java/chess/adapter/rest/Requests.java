@@ -13,8 +13,9 @@ class Requests {
     }
 
     static <T> T body(Context ctx, Class<T> type) {
-        T body = ctx.bodyAsClass(type);
-        if (body == null) throw new IllegalArgumentException("Faltan los datos de la petición");
-        return body;
+        String text = ctx.body().trim();
+        if (text.isEmpty() || text.equals("null"))
+            throw new IllegalArgumentException("Faltan los datos de la petición");
+        return ctx.bodyAsClass(type);
     }
 }
