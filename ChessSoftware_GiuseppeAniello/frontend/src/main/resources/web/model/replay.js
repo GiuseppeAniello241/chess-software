@@ -42,6 +42,12 @@ export class Replay {
         return this.ply === 0 ? null : this.moves[this.ply - 1];
     }
 
+    // si la partida acabó en el tablero, su última posición no se puede seguir jugando
+    canResume() {
+        const endedOnBoard = ["CHECKMATE", "STALEMATE"].includes(this.game.reason);
+        return !(endedOnBoard && this.ply === this.moves.length);
+    }
+
     #notify() {
         this.#observers.forEach(observer => observer(this));
     }

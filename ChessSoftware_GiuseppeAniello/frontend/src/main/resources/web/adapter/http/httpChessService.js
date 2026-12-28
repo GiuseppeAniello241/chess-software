@@ -19,8 +19,8 @@ export class HttpChessService extends ChessService {
         return this.#get(`/rooms/${encodeURIComponent(code)}`);
     }
 
-    createRoom(userId) {
-        return this.#post("/rooms", userId);
+    createRoom(userId, from) {
+        return this.#post("/rooms", userId, from && {from});
     }
 
     joinRoom(userId, code) {

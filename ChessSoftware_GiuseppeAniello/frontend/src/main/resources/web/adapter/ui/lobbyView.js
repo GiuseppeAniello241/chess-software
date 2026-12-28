@@ -1,4 +1,5 @@
 const REFRESH_MS = 3000;
+const INITIAL_POSITION = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w";
 
 export class LobbyView {
 
@@ -44,13 +45,14 @@ export class LobbyView {
         }
     }
 
-    row({code, host}) {
+    row({code, host, start}) {
         const row = document.createElement("tr");
         const button = document.createElement("button");
         button.textContent = "Unirse";
         button.addEventListener("click", () => this.actions.joinRoom(code));
         row.insertCell().textContent = code;
         row.insertCell().textContent = host;
+        row.insertCell().textContent = start.startsWith(INITIAL_POSITION) ? "Desde el principio" : "Desde una jugada guardada";
         row.insertCell().append(button);
         return row;
     }

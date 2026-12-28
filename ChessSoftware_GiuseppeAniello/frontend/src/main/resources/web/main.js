@@ -13,6 +13,7 @@ import {JoinRoom} from "./application/command/joinRoom.js";
 import {OpenReplay} from "./application/command/openReplay.js";
 import {PlayMove} from "./application/command/playMove.js";
 import {ResignGame} from "./application/command/resignGame.js";
+import {ResumeGame} from "./application/command/resumeGame.js";
 import {ReturnToRoom} from "./application/command/returnToRoom.js";
 import {SignIn} from "./application/command/signIn.js";
 import {GameSession} from "./model/gameSession.js";
@@ -49,6 +50,7 @@ const actions = {
     play: move => run(new PlayMove(service, session, move)),
     resign: () => run(new ResignGame(service, session)),
     openReplay: game => run(new OpenReplay(service, replay, game)),
+    resumeGame: () => run(new ResumeGame(service, events, session, replay)),
     leave: () => session.leave()
 };
 
@@ -62,4 +64,4 @@ new LobbyView(session, replay, actions, () => service.waitingRooms());
 new HistoryView(session, replay, actions, () => service.games());
 new WaitingView(session, actions);
 new GameView(session, actions);
-new ReplayView(replay);
+new ReplayView(replay, actions);

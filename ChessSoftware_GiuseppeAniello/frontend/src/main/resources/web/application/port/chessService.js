@@ -8,7 +8,8 @@ export class ChessService {
 
     room(code) { throw new Error("Sin implementar"); }
 
-    createRoom(userId) { throw new Error("Sin implementar"); }
+    // from es opcional: {gameId, ply} para empezar desde una jugada guardada
+    createRoom(userId, from) { throw new Error("Sin implementar"); }
 
     joinRoom(userId, code) { throw new Error("Sin implementar"); }
 

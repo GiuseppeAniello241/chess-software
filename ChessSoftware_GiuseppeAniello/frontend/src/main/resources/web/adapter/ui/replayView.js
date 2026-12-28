@@ -3,7 +3,7 @@ import {describeResult} from "./texts.js";
 
 export class ReplayView {
 
-    constructor(replay) {
+    constructor(replay, actions) {
         this.section = document.querySelector("#replay");
         this.players = document.querySelector("#replay-players");
         this.result = document.querySelector("#replay-result");
@@ -16,6 +16,7 @@ export class ReplayView {
         this.previous = this.button("#replay-previous", () => replay.goTo(replay.ply - 1));
         this.next = this.button("#replay-next", () => replay.goTo(replay.ply + 1));
         this.last = this.button("#replay-last", () => replay.goTo(replay.moves.length));
+        this.resume = this.button("#resume-game", () => actions.resumeGame());
         this.button("#replay-close", () => replay.close());
         replay.subscribe(() => this.show());
     }
@@ -35,6 +36,7 @@ export class ReplayView {
         this.counter.textContent = `Jugada ${ply} de ${moves.length}`;
         this.first.disabled = this.previous.disabled = ply === 0;
         this.next.disabled = this.last.disabled = ply === moves.length;
+        this.resume.disabled = !this.replay.canResume();
         this.board.draw({fen: this.replay.position(), lastMove: this.replay.lastMove()});
         this.list.replaceChildren(...moves.map((move, i) => this.item(move, i + 1)));
         this.scrollToCurrent();
