@@ -108,6 +108,12 @@ th {
     background: #f8e6e3;
 }
 
+#demo-notice {
+    padding: 8px 12px;
+    border-left: 4px solid var(--accent);
+    background: white;
+}
+
 .columns {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));

@@ -1,4 +1,6 @@
 import {HttpChessService} from "./adapter/http/httpChessService.js";
+import {InMemoryChessService} from "./adapter/memory/inMemoryChessService.js";
+import {InMemoryRoomEvents} from "./adapter/memory/inMemoryRoomEvents.js";
 import {TabStore} from "./adapter/storage/tabStore.js";
 import {GameView} from "./adapter/ui/gameView.js";
 import {HistoryView} from "./adapter/ui/historyView.js";
@@ -19,13 +21,23 @@ import {SignIn} from "./application/command/signIn.js";
 import {GameSession} from "./model/gameSession.js";
 import {Replay} from "./model/replay.js";
 
-const {server} = await (await fetch("config.json")).json();
-const service = new HttpChessService(server);
-const events = new WebSocketRoomEvents(server);
+// con ?demo en la dirección se usan los adaptadores en memoria y no hace falta el servidor
+const demo = new URLSearchParams(location.search).has("demo");
+const {service, events} = demo ? inMemory() : await connected();
 const session = new GameSession();
 const replay = new Replay();
 const store = new TabStore();
 const message = new MessageView();
+
+function inMemory() {
+    const events = new InMemoryRoomEvents();
+    return {service: new InMemoryChessService(events), events};
+}
+
+async function connected() {
+    const {server} = await (await fetch("config.json")).json();
+    return {service: new HttpChessService(server), events: new WebSocketRoomEvents(server)};
+}
 
 async function run(command) {
     try {
@@ -54,10 +66,16 @@ const actions = {
     leave: () => session.leave()
 };
 
-const {user, code, color} = store.load();
-if (user) session.signIn(user);
-if (user && code) await run(new ReturnToRoom(service, events, session, code, color));
-session.subscribe(() => store.save(session));
+async function restore() {
+    const {user, code, color} = store.load();
+    if (user) session.signIn(user);
+    if (user && code) await run(new ReturnToRoom(service, events, session, code, color));
+    session.subscribe(() => store.save(session));
+}
+
+// la demostración se pierde al recargar, así que no se guarda nada
+if (!demo) await restore();
+document.querySelector("#demo-notice").hidden = !demo;
 
 new SignInView(session, actions);
 new LobbyView(session, replay, actions, () => service.waitingRooms());
