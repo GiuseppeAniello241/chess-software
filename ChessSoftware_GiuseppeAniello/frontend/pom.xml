@@ -11,4 +11,8 @@
     </parent>
 
     <artifactId>frontend</artifactId>
+
+    <properties>
+        <exec.mainClass>chess.web.Main</exec.mainClass>
+    </properties>
 </project>
