@@ -38,8 +38,22 @@ public class RoomService implements CreateRoom, JoinRoom, FindRooms {
 
     @Override
     public synchronized Room create(String userId) {
+        return create(userWith(userId), Position.initial());
+    }
+
+    @Override
+    public synchronized Room createFrom(String userId, String gameId, int ply) {
         User host = userWith(userId);
-        Room room = new Room(unusedCode(), host, Position.initial());
+        Game game = games.find(gameId)
+                .orElseThrow(() -> new ChessException(ErrorCode.GAME_NOT_FOUND, "No existe la partida " + gameId));
+        Position start = game.positionAt(ply);
+        if (start.legalMoves().isEmpty())
+            throw new IllegalArgumentException("En esa posición la partida ya ha terminado");
+        return create(host, start);
+    }
+
+    private Room create(User host, Position start) {
+        Room room = new Room(unusedCode(), host, start);
         rooms.save(room);
         return room;
     }
