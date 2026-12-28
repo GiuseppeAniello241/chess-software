@@ -9,6 +9,7 @@ import {WebSocketRoomEvents} from "./adapter/websocket/webSocketRoomEvents.js";
 import {CreateRoom} from "./application/command/createRoom.js";
 import {JoinRoom} from "./application/command/joinRoom.js";
 import {PlayMove} from "./application/command/playMove.js";
+import {ResignGame} from "./application/command/resignGame.js";
 import {ReturnToRoom} from "./application/command/returnToRoom.js";
 import {SignIn} from "./application/command/signIn.js";
 import {GameSession} from "./model/gameSession.js";
@@ -41,6 +42,7 @@ const actions = {
     createRoom: () => run(new CreateRoom(service, events, session)),
     joinRoom: code => run(new JoinRoom(service, events, session, code)),
     play: move => run(new PlayMove(service, session, move)),
+    resign: () => run(new ResignGame(service, session)),
     leave: () => session.leave()
 };
 

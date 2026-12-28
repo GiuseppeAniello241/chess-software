@@ -131,6 +131,14 @@ th {
     gap: 24px;
 }
 
+#game-status {
+    font-size: 18px;
+}
+
+#connection {
+    color: #a33a2c;
+}
+
 .board {
     display: grid;
     grid-template: repeat(8, minmax(0, 1fr)) / repeat(8, minmax(0, 1fr));
