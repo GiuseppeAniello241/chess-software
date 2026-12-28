@@ -10,6 +10,7 @@ El objetivo de la entrega es separar bien el frontend del backend, comunicarlos 
 
 - [Compilar y ejecutar](#compilar-y-ejecutar)
 - [Cómo se juega](#cómo-se-juega)
+- [Capturas](#capturas)
 - [Arquitectura del sistema](#arquitectura-del-sistema)
 - [Arquitectura del backend](#arquitectura-del-backend)
 - [Arquitectura del frontend](#arquitectura-del-frontend)
@@ -17,6 +18,7 @@ El objetivo de la entrega es separar bien el frontend del backend, comunicarlos 
 - [Modelo de datos](#modelo-de-datos)
 - [Reglas de ajedrez](#reglas-de-ajedrez)
 - [Idea propia](#idea-propia)
+- [Verificación](#verificación)
 - [Límites conocidos](#límites-conocidos)
 
 ## Compilar y ejecutar
@@ -86,6 +88,28 @@ El frontend no usa ninguna librería, solo HTML, CSS, JavaScript y el servidor H
 Para probarlo en un solo ordenador basta con abrir dos pestañas, porque cada una guarda su propio usuario.
 
 Con <http://localhost:8080/?demo> se puede ver la página sin arrancar el backend. Se sigue una partida ya preparada contra un rival simulado.
+
+## Capturas
+
+Tablero durante una partida. Se ha elegido el caballo de f3 y se marcan las casillas a las que puede ir:
+
+![Tablero con una pieza elegida](docs/tablero.jpg)
+
+Sala recién creada, con el código para el rival:
+
+![Sala esperando al rival](docs/crear-sala.jpg)
+
+Pantalla del segundo jugador, que puede entrar con el código o desde la lista:
+
+![Lista de salas](docs/unirse.jpg)
+
+Partidas guardadas:
+
+![Histórico de partidas](docs/historico.jpg)
+
+Repaso de una partida jugada a jugada:
+
+![Repaso de una partida](docs/repaso.jpg)
 
 ## Arquitectura del sistema
 
@@ -273,6 +297,38 @@ Cualquier partida guardada se puede **retomar desde una de sus jugadas**. Al rep
 Me pareció que encajaba porque da utilidad al histórico: además de mirar una partida, se puede volver al momento en que se torció y probar otra jugada con alguien. La partida original no se modifica.
 
 También sirvió para comprobar el diseño. Una sala ya guardaba su posición inicial, así que bastó con añadir una forma de crearla a partir de otra partida. Las reglas y las tablas no cambiaron.
+
+## Verificación
+
+### Pruebas automáticas
+
+Se ejecutan con `.\mvnw.cmd test`. Son 11, en tres clases:
+
+| Clase | Qué comprueba |
+|---|---|
+| `RulesTest` | Las reglas del ajedrez |
+| `RoomsAndGamesTest` | Los casos de uso, con repositorios en memoria en lugar de SQLite |
+| `SqliteStorageTest` | Que una partida guardada se recupera igual de la base de datos |
+
+### Comprobaciones a mano
+
+Hechas el 28 de diciembre de 2026 en Windows 11 con dos pestañas del navegador. La compilación y el arranque se probaron con el repositorio recién clonado.
+
+| Comprobación | Resultado |
+|---|---|
+| Compilar y arrancar los dos programas | Compila, pasan las pruebas y la página conecta con el servidor |
+| Ana crea una sala y Luis entra desde la lista | La partida empieza en las dos pestañas |
+| Jugar varios movimientos | Cada jugada aparece en la otra pestaña sin recargar |
+| Mover la torre de a1 a a5 con su peón delante | 422: `La jugada a1-a5 no es válida` |
+| Pedir una partida que no existe | 404: `No existe la partida no-existe` |
+| Entrar en una sala que no existe | 404: `No existe la sala XXXXX` |
+| Registrarse sin nombre | 400: `El nombre debe tener entre 1 y 20 caracteres` |
+| Un jugador sale de la página | El otro ve que su rival está desconectado, y el aviso desaparece cuando vuelve |
+| Reiniciar el backend a mitad de partida | La página se reconecta sola y la partida continúa donde estaba |
+| Dar jaque mate y abandonar | Cada jugador ve si ha ganado o perdido y por qué |
+| Consultar el histórico y repasar una partida | Aparecen las jugadas en orden y la posición de cada una |
+| Jugar desde la quinta jugada de una partida guardada | La sala nueva empieza en esa posición y la partida original sigue igual |
+| Abrir la página con `?demo` y el backend apagado | Se puede seguir la partida preparada |
 
 ## Límites conocidos
 
