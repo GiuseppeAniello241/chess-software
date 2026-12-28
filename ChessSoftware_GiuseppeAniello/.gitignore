@@ -1,6 +1,8 @@
 # Compilación
 target/
-out/
+/out/
+/backend/out/
+/frontend/out/
 build/
 bin/
 *.class
