@@ -38,6 +38,10 @@ public class Room {
         return new Game(gameId, host, guest, start, when);
     }
 
+    public boolean hasPlayer(String userId) {
+        return host.id().equals(userId) || guest != null && guest.id().equals(userId);
+    }
+
     public void close() {
         status = RoomStatus.CLOSED;
     }
